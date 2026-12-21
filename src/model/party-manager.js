@@ -42,13 +42,13 @@ const CHARACTER_DEFS = Object.freeze([
     base: Object.freeze({ hp: 8, atk: 10, def: 4, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "aerin", name: "Aerin", element: "Wind", weaponType: "melee", weapon: "DefaultSword",
+    id: "aerin", name: "Kazuha", element: "Wind", weaponType: "melee", weapon: "DefaultSword",
     color: "#b8f4dc", maxEnergy: 60, unlock: "gacha",
     lore: "A kite-rider's apprentice who cuts the air before she cuts anything else.",
     base: Object.freeze({ hp: 9, atk: 10, def: 5, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "terrak", name: "Terrak", element: "Earth", weaponType: "melee", weapon: "DefaultSword",
+    id: "terrak", name: "Zhongli", element: "Earth", weaponType: "melee", weapon: "DefaultSword",
     color: "#d9a441", maxEnergy: 60, unlock: "gacha",
     lore: "A quarry foreman with a stone-cutter's patience and a shield-maker's stubbornness.",
     base: Object.freeze({ hp: 11, atk: 9, def: 7, speed: BASE_SPEED })
@@ -60,32 +60,35 @@ const CHARACTER_DEFS = Object.freeze([
     base: Object.freeze({ hp: 9, atk: 10, def: 6, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "ashka", name: "Ashka", element: "Fire", weaponType: "melee", weapon: "DefaultSword",
+    id: "ashka", name: "Hu Tao", element: "Fire", weaponType: "melee", weapon: "DefaultSword",
     color: "#ff6a3c", maxEnergy: 60, unlock: "gacha",
     lore: "A forge-yard runner who treats every fight as a quench that has not happened yet.",
     base: Object.freeze({ hp: 9, atk: 11, def: 4, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "nivara", name: "Nivara", element: "Ice", weaponType: "staff", weapon: "Freezer",
+    id: "nivara", name: "Aloy", element: "Ice", weaponType: "staff", weapon: "Freezer",
     color: "#9fdcff", maxEnergy: 70, unlock: "gacha",
     lore: "A hermit of the glacier chapels who sings in a key that frost can follow.",
     base: Object.freeze({ hp: 8, atk: 10, def: 5, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "brontel", name: "Brontel", element: "Electric", weaponType: "melee", weapon: "DefaultSword",
+    id: "brontel", name: "Shinobu", element: "Electric", weaponType: "melee", weapon: "DefaultSword",
     color: "#c9a0ff", maxEnergy: 80, unlock: "gacha",
     lore: "A lightning-rod keeper who has been struck so often he considers it small talk.",
     base: Object.freeze({ hp: 10, atk: 10, def: 5, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "merrow", name: "Merrow", element: "Water", weaponType: "staff", weapon: "Tidecaller",
+    id: "merrow", name: "Barbara", element: "Water", weaponType: "staff", weapon: "Tidecaller",
     color: "#4a8cf0", maxEnergy: 70, unlock: "gacha",
     lore: "A canal-boat singer whose songs are mostly about the weather and partly about debts.",
     base: Object.freeze({ hp: 9, atk: 10, def: 5, speed: BASE_SPEED })
   }),
   ...WIND_ROSTER_DEFS, // roster-wind.js
   ...ICE_ROSTER_DEFS, // roster-ice.js
-  ...ROSTER_FIRE_DEFS // roster-fire-defs.js
+  ...ROSTER_FIRE_DEFS, // roster-fire-defs.js
+  ...ROSTER_EARTH_DEFS, // roster-earth.js
+  ...electricCharacterDefs(), // roster-electric.js
+  ...rosterWaterDefs() // roster-water.js
 ]);
 
 const TEAM_SIZE = 3;

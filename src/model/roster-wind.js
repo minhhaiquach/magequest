@@ -1,4 +1,4 @@
-// Wind roster, batch 2: eight more locked (gacha) Wind characters. Every name, look, line of lore and
+// Wind roster, batch 2: eight more locked (gacha) Wind characters. Every look, line of lore and
 // skill name here is original. Data lives in this file so the shared tables only spread it in:
 //   WIND_ROSTER_DEFS    into CHARACTER_DEFS (party-manager.js)
 //   WIND_ROSTER_LOOKS   into CHARACTER_LOOKS (character-looks.js)
@@ -9,13 +9,13 @@
 
 const WIND_ROSTER_DEFS = Object.freeze([
   Object.freeze({
-    id: "cirrel", name: "Cirrel", element: "Wind", weaponType: "staff", weapon: "Dreamcatcher",
+    id: "cirrel", name: "Venti", element: "Wind", weaponType: "staff", weapon: "Dreamcatcher",
     color: "#c9b8ff", maxEnergy: 70, unlock: "gacha",
     lore: "A cloud-watcher who maps weather by tugging on it. Whatever drifts near her ends up closer.",
     base: Object.freeze({ hp: 8, atk: 10, def: 4, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "galewyn", name: "Galewyn", element: "Wind", weaponType: "melee", weapon: "DefaultSword",
+    id: "galewyn", name: "Jean", element: "Wind", weaponType: "melee", weapon: "DefaultSword",
     color: "#9ad8ff", maxEnergy: 60, unlock: "gacha",
     lore: "A windmill-keeper's heir who swings a blade as if he were turning a sail.",
     base: Object.freeze({ hp: 10, atk: 10, def: 5, speed: BASE_SPEED })
@@ -27,13 +27,13 @@ const WIND_ROSTER_DEFS = Object.freeze([
     base: Object.freeze({ hp: 8, atk: 10, def: 4, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "skyvane", name: "Skyvane", element: "Wind", weaponType: "melee", weapon: "DefaultSword",
+    id: "skyvane", name: "Heizou", element: "Wind", weaponType: "melee", weapon: "DefaultSword",
     color: "#e0e8f4", maxEnergy: 60, unlock: "gacha",
     lore: "A weathervane-smith's apprentice who points at trouble and then goes to meet it.",
     base: Object.freeze({ hp: 10, atk: 9, def: 6, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "breezlin", name: "Breezlin", element: "Wind", weaponType: "staff", weapon: "Dreamcatcher",
+    id: "breezlin", name: "Sayu", element: "Wind", weaponType: "staff", weapon: "Dreamcatcher",
     color: "#ffb8c8", maxEnergy: 80, unlock: "gacha",
     lore: "A lullaby-seller who hums a cooling draft over tired travelers and tired fights alike.",
     base: Object.freeze({ hp: 8, atk: 9, def: 5, speed: BASE_SPEED })
@@ -45,13 +45,13 @@ const WIND_ROSTER_DEFS = Object.freeze([
     base: Object.freeze({ hp: 11, atk: 10, def: 5, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "quillon", name: "Quillon", element: "Wind", weaponType: "staff", weapon: "Dreamcatcher",
+    id: "quillon", name: "Sucrose", element: "Wind", weaponType: "staff", weapon: "Dreamcatcher",
     color: "#ffc060", maxEnergy: 70, unlock: "gacha",
     lore: "A scribe of the high libraries whose quill moves the air before it moves the page.",
     base: Object.freeze({ hp: 8, atk: 10, def: 4, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "thermia", name: "Thermia", element: "Wind", weaponType: "melee", weapon: "DefaultSword",
+    id: "thermia", name: "Xiao", element: "Wind", weaponType: "melee", weapon: "DefaultSword",
     color: "#7fe8d8", maxEnergy: 60, unlock: "gacha",
     lore: "A hot-air balloon pilot who rides the rising column and fights on the way up.",
     base: Object.freeze({ hp: 9, atk: 11, def: 4, speed: BASE_SPEED })

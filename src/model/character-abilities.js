@@ -356,7 +356,10 @@ const CHARACTER_ABILITIES = Object.freeze({
   }),
   ...windRosterAbilities({ ringSkill, waveSkill, sparkSkill, blastBurst, fieldBurst }), // roster-wind.js
   ...buildIceAbilities(), // roster-ice.js
-  ...buildRosterFireAbilities({ ringSkill, waveSkill, sparkSkill, blastBurst, fieldBurst }) // roster-fire-abilities.js
+  ...buildRosterFireAbilities({ ringSkill, waveSkill, sparkSkill, blastBurst, fieldBurst }), // roster-fire-abilities.js
+  ...buildRosterEarthAbilities(), // roster-earth.js
+  ...buildElectricAbilities(), // roster-electric.js
+  ...rosterWaterAbilities() // roster-water.js
 });
 
 // Casting needs both hands and both feet.

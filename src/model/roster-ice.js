@@ -33,49 +33,49 @@ const ICE_PARTY_SHEETS = Object.freeze({
 
 const ICE_ROSTER_DEFS = Object.freeze([
   Object.freeze({
-    id: "rimewyn", name: "Rimewyn", element: "Ice", weaponType: "staff", weapon: "Freezer",
+    id: "rimewyn", name: "Qiqi", element: "Ice", weaponType: "staff", weapon: "Freezer",
     color: "#c4b4ff", maxEnergy: 70, unlock: "gacha",
     lore: "A bell-ringer of the white monasteries whose chants settle on a battlefield like hoarfrost.",
     base: Object.freeze({ hp: 8, atk: 9, def: 5, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "borrin", name: "Borrin", element: "Ice", weaponType: "melee", weapon: "DefaultSword",
+    id: "borrin", name: "Chongyun", element: "Ice", weaponType: "melee", weapon: "DefaultSword",
     color: "#8cd8e8", maxEnergy: 60, unlock: "gacha",
     lore: "An ice-cutter who learned that every shield is just a thick winter, and winters crack.",
     base: Object.freeze({ hp: 11, atk: 10, def: 6, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "sleetha", name: "Sleetha", element: "Ice", weaponType: "melee", weapon: "DefaultSword",
+    id: "sleetha", name: "Ayaka", element: "Ice", weaponType: "melee", weapon: "DefaultSword",
     color: "#3c5ca8", maxEnergy: 60, unlock: "gacha",
     lore: "A frozen-lake fencing champion. She wins in the first three steps or she does not stay.",
     base: Object.freeze({ hp: 8, atk: 11, def: 4, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "hiemis", name: "Hiemis", element: "Ice", weaponType: "staff", weapon: "Freezer",
+    id: "hiemis", name: "Shenhe", element: "Ice", weaponType: "staff", weapon: "Freezer",
     color: "#a8f0e0", maxEnergy: 70, unlock: "gacha",
     lore: "A paper-lantern maker who lets small snow spirits do the work while she tends the lamps.",
     base: Object.freeze({ hp: 8, atk: 10, def: 4, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "glacira", name: "Glacira", element: "Ice", weaponType: "staff", weapon: "Freezer",
+    id: "glacira", name: "Ganyu", element: "Ice", weaponType: "staff", weapon: "Freezer",
     color: "#ff7a8c", maxEnergy: 70, unlock: "gacha",
     lore: "A mapmaker of crevasses who one day stopped measuring the cold and started aiming it.",
     base: Object.freeze({ hp: 8, atk: 11, def: 4, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "tundrel", name: "Tundrel", element: "Ice", weaponType: "melee", weapon: "DefaultSword",
+    id: "tundrel", name: "Eula", element: "Ice", weaponType: "melee", weapon: "DefaultSword",
     color: "#5a8a6c", maxEnergy: 60, unlock: "gacha",
     lore: "A sled-line warden of the northern flats, broad as a doorway and just as hard to get past.",
     base: Object.freeze({ hp: 11, atk: 9, def: 7, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "hailen", name: "Hailen", element: "Ice", weaponType: "melee", weapon: "DefaultSword",
+    id: "hailen", name: "Rosaria", element: "Ice", weaponType: "melee", weapon: "DefaultSword",
     color: "#f0c030", maxEnergy: 60, unlock: "gacha",
     lore: "A storm-chaser who rides out the worst hail of the year and swings back with all of it.",
     base: Object.freeze({ hp: 9, atk: 11, def: 4, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "wintra", name: "Wintra", element: "Ice", weaponType: "staff", weapon: "Freezer",
+    id: "wintra", name: "Diona", element: "Ice", weaponType: "staff", weapon: "Freezer",
     color: "#b8e8ff", maxEnergy: 70, unlock: "gacha",
     lore: "A night-watch keeper who hushes the cold into a veil that shelters whoever stands near.",
     base: Object.freeze({ hp: 9, atk: 9, def: 6, speed: BASE_SPEED })

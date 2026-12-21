@@ -51,5 +51,8 @@ const CHARACTER_LOOKS = Object.freeze({
   }),
   ...WIND_ROSTER_LOOKS, // roster-wind.js
   ...ICE_ROSTER_LOOKS, // roster-ice-looks.js
-  ...ROSTER_LOOKS_FIRE // roster-fire-looks.js
+  ...ROSTER_LOOKS_FIRE, // roster-fire-looks.js
+  ...ROSTER_EARTH_LOOKS, // roster-earth.js
+  ...ROSTER_ELECTRIC.looks, // roster-electric.js
+  ...ROSTER_WATER_LOOKS // roster-water.js
 });
