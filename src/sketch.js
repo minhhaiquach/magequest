@@ -585,6 +585,7 @@ const FILES_ADDED_BY_UPDATES = [
   { file: "src/view/spire-view.js", exists: () => typeof drawSpireHud !== "undefined" },
   { file: "src/model/roster-earth.js", exists: () => typeof ROSTER_EARTH_DEFS !== "undefined" },
   { file: "src/model/roster-wind.js", exists: () => typeof WIND_ROSTER_DEFS !== "undefined" },
+  { file: "src/model/roster-water.js", exists: () => typeof ROSTER_WATER_LOOKS !== "undefined" },
   { file: "src/model/character-looks.js", exists: () => typeof CHARACTER_LOOKS !== "undefined" },
   { file: "src/model/roster-electric.js", exists: () => typeof ROSTER_ELECTRIC !== "undefined" },
   { file: "src/model/roster-fire-defs.js", exists: () => typeof ROSTER_FIRE_DEFS !== "undefined" },
