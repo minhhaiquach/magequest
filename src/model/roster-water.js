@@ -95,7 +95,7 @@ const ROSTER_WATER_LOOKS = Object.freeze({
 
 // Where each one's sheets are, as player-art.js lists them (written out so the unused-art check sees them).
 const ROSTER_WATER_SHEETS = Object.freeze({
-  Tall: Object.freeze({
+  tall: Object.freeze({
     rilla: "assets/player/party/rilla-tall.png",
     brinar: "assets/player/party/brinar-tall.png",
     kelpa: "assets/player/party/kelpa-tall.png",
@@ -105,7 +105,7 @@ const ROSTER_WATER_SHEETS = Object.freeze({
     lagune: "assets/player/party/lagune-tall.png",
     drizel: "assets/player/party/drizel-tall.png"
   }),
-  Short: Object.freeze({
+  short: Object.freeze({
     rilla: "assets/player/party/rilla-short.png",
     brinar: "assets/player/party/brinar-short.png",
     kelpa: "assets/player/party/kelpa-short.png",
