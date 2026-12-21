@@ -221,7 +221,7 @@ describe("The roster", function () {
       const sword = createWeapon("DefaultSword");
       expect(party.wielderFor(sword).id).toBe("frost"); // owned, on the bench
       profile.ownedCharacters = ["pyra", "volt", "marin"];
-      expect(party.wielderFor(sword)).toBeNull(); // Aerin and the rest are locked
+      expect(party.wielderFor(sword)).toBeNull(); // Kazuha and the rest are locked
     });
 
     it("ignores bad owned lists when a profile is read, and keeps the starters", function () {

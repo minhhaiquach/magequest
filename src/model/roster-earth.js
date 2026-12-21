@@ -7,13 +7,13 @@
 
 const ROSTER_EARTH_DEFS = Object.freeze([
   Object.freeze({
-    id: "quarrik", name: "Quarrik", element: "Earth", weaponType: "melee", weapon: "DefaultSword",
+    id: "quarrik", name: "Gorou", element: "Earth", weaponType: "melee", weapon: "DefaultSword",
     color: "#a67c3d", maxEnergy: 60, unlock: "gacha",
     lore: "A shaft captain who shores up a tunnel with his own back and counts heads at every landing.",
     base: Object.freeze({ hp: 11, atk: 9, def: 7, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "gemmara", name: "Gemmara", element: "Earth", weaponType: "staff", weapon: "Dreamcatcher",
+    id: "gemmara", name: "Ningguang", element: "Earth", weaponType: "staff", weapon: "Dreamcatcher",
     color: "#c8588c", maxEnergy: 70, unlock: "gacha",
     lore: "A lapidary who cuts light into shapes and swears every stone remembers the cutter.",
     base: Object.freeze({ hp: 8, atk: 11, def: 5, speed: BASE_SPEED })
@@ -25,13 +25,13 @@ const ROSTER_EARTH_DEFS = Object.freeze([
     base: Object.freeze({ hp: 9, atk: 10, def: 6, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "basalda", name: "Basalda", element: "Earth", weaponType: "melee", weapon: "DefaultSword",
+    id: "basalda", name: "Itto", element: "Earth", weaponType: "melee", weapon: "DefaultSword",
     color: "#4a4e5c", maxEnergy: 70, unlock: "gacha",
     lore: "A deep-vein hauler who swings a slab of black rock the way others swing a door.",
     base: Object.freeze({ hp: 12, atk: 10, def: 6, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "claymar", name: "Claymar", element: "Earth", weaponType: "staff", weapon: "Tidecaller",
+    id: "claymar", name: "Yun Jin", element: "Earth", weaponType: "staff", weapon: "Tidecaller",
     color: "#c4683c", maxEnergy: 60, unlock: "gacha",
     lore: "A kiln-town potter who fires blessings into jars and hands them out to anyone who looks tired.",
     base: Object.freeze({ hp: 9, atk: 9, def: 6, speed: BASE_SPEED })
@@ -43,13 +43,13 @@ const ROSTER_EARTH_DEFS = Object.freeze([
     base: Object.freeze({ hp: 9, atk: 11, def: 5, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "geodrin", name: "Geodrin", element: "Earth", weaponType: "staff", weapon: "Freezer",
+    id: "geodrin", name: "Albedo", element: "Earth", weaponType: "staff", weapon: "Freezer",
     color: "#8e5cd0", maxEnergy: 70, unlock: "gacha",
     lore: "A cavern cartographer who knocks on walls until they tell him what is hiding inside.",
     base: Object.freeze({ hp: 8, atk: 10, def: 6, speed: BASE_SPEED })
   }),
   Object.freeze({
-    id: "schistel", name: "Schistel", element: "Earth", weaponType: "melee", weapon: "DefaultSword",
+    id: "schistel", name: "Noelle", element: "Earth", weaponType: "melee", weapon: "DefaultSword",
     color: "#5f8f7a", maxEnergy: 80, unlock: "gacha",
     lore: "A retired wall-builder who layers armor like slate and thinks every fight is a masonry problem.",
     base: Object.freeze({ hp: 11, atk: 9, def: 8, speed: BASE_SPEED })
