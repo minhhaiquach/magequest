@@ -25,3 +25,4 @@ One line per asset we did not make ourselves: creator, source, license.
 | `assets/enemy/Riley.png` | The Mage Quest team | Drawn pixel by pixel for the room editor's Riley easter egg | Same as the player sprite |
 
 Everything else in `assets/` (Jelly and other enemy sheets, weapons, player sprites, tiles, money) was drawn by Vincent Barr, per the team.
+- Fire batch of the roster (`assets/player/party/{cindrel,magmara,embrix,pyrrhok,slagan,kilnara,tuyere,forgeth}-*.png`): The Mage Quest team, original looks drawn in code by `tools/make-party-art.mjs` from `src/model/roster-fire-looks.js`; same terms as the other party sheets.
