@@ -5,7 +5,11 @@
 //
 // Rarities (stars) map onto what the game already has:
 //   5 stars: a handmade legendary weapon (LEGENDARIES, built by createLegendary).
-//   4 stars: an epic generated weapon (makeGeneratedWeapon with the "epic" rarity, seeded by the rng).
+//   4 stars: an epic generated weapon (makeGeneratedWeapon with the "epic" rarity, seeded by the rng),
+//            or, WISH_CHARACTER_CHANCE of the time, a character: any CHARACTER_DEFS entry whose
+//            unlock is "gacha", read when the pull is made (wishableCharacters), so new characters
+//            join the pool by being added to the roster. WishMenu grants them to the profile; a
+//            character the player already owns turns into WISH_DUPLICATE_STARLIGHT instead.
 //   3 stars: a potion from the item catalog (WISH_FILLER).
 //
 // The rules (the pity counters are shared by every banner, as in Genshin's character banners):
@@ -31,6 +35,9 @@ const WISH_TEN = 10; // pulls in a ten-pull
 const WISH_HISTORY_CAP = 100; // wishes kept in the history
 const RATE_UP_4_CHANCE = 0.5; // a 4 star on a rate-up banner comes from its rate-up bases this often
 
+const WISH_CHARACTER_CHANCE = 0.35; // of the 4 stars, how many are a character
+const WISH_DUPLICATE_STARLIGHT = 80; // what a character the player already owns turns into
+
 // The 3 star rewards: names in ITEM_CATALOG.
 const WISH_FILLER = Object.freeze(["HealthPotion", "NormalPotion"]);
 
@@ -52,6 +59,17 @@ function getWishBanner(bannerId) {
     throw new RangeError("unknown wish banner: " + bannerId);
   }
   return banner;
+}
+
+// The characters a wish can give: every roster entry that is unlocked by the gacha. Worked out
+// each time, so characters added to CHARACTER_DEFS later are in the pool with no change here.
+function wishableCharacters() {
+  return typeof CHARACTER_DEFS === "undefined" ? [] : CHARACTER_DEFS.filter((def) => def.unlock === "gacha");
+}
+
+// The reward of a character pull: { name, characterId, element, color, isCharacter }. Not a bag item.
+function createCharacterReward(def) {
+  return { name: def.name, characterId: def.id, element: def.element, color: def.color, isCharacter: true };
 }
 
 // What a wish costs: whole pulls only.
@@ -153,8 +171,14 @@ class WishState {
     return { reward: createLegendary(id), rewardId: id, featured, wasGuaranteed };
   }
 
-  // The 4 star part of a pull: an epic weapon, leaning toward the banner's rate-up bases.
+  // The 4 star part of a pull: a character now and then, else an epic weapon, leaning toward the banner's rate-up bases.
   rollFour(banner, rng) {
+    const characters = wishableCharacters();
+    if (characters.length > 0 && rng() < WISH_CHARACTER_CHANCE) {
+      const def = pick(characters, rng);
+      return { reward: createCharacterReward(def), rewardId: "char-" + def.id, featured: false,
+        wasGuaranteed: false };
+    }
     let bases = WEAPON_BASES;
     let featured = false;
     if (banner.rateUp4.length > 0 && rng() < RATE_UP_4_CHANCE) {

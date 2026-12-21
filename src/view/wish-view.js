@@ -210,7 +210,9 @@ function drawWishCard(result, x, y, w, h, large) {
     drawingContext.restore();
   }
   const reward = result.reward;
-  if (reward) {
+  if (reward && reward.characterId) {
+    drawWishCharacter(reward, x + w / 2, y + h * 0.33, large ? 56 : 32);
+  } else if (reward) {
     drawItemSprite(reward, x + w / 2 - (large ? 56 : 32), y + h * 0.2, large ? 112 : 64);
   }
   fill(...colors.edge);
@@ -220,9 +222,24 @@ function drawWishCard(result, x, y, w, h, large) {
   fill(255);
   textSize(large ? 22 : 15);
   text(reward ? reward.name : "", x + 8, y + h * 0.68, w - 16, h * 0.3);
-  if (result.featured) {
+  if (reward && reward.characterId) {
+    fill(result.duplicate ? color(170, 190, 220) : color(255, 230, 120));
+    textSize(large ? 16 : 12);
+    text(result.duplicate ? "Duplicate: +" + result.refund + " Starlight" : "New character!",
+      x + w / 2, y + h - (large ? 28 : 20));
+  } else if (result.featured) {
     fill(255, 230, 120);
     textSize(large ? 16 : 12);
     text("Featured", x + w / 2, y + h - (large ? 28 : 20));
   }
+}
+
+// A character's card art: a disc in their colour with their element's icon, radius r.
+function drawWishCharacter(reward, cx, cy, r) {
+  noStroke();
+  fill(reward.color || "#cccccc");
+  circle(cx, cy, r * 2);
+  fill(0, 0, 0, 90);
+  circle(cx, cy, r * 1.4);
+  drawElementIcon(reward.element, cx, cy, r);
 }
