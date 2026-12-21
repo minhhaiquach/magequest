@@ -255,7 +255,7 @@ function openGameMenu(tab) {
     canSave,
     wish: typeof WishMenu === "undefined" ? null : () => {
       if (!openWishScreen()) {
-        pauseMessage = "Wishes need a quiet moment, not a fight.";
+        pauseMessage = "Wishes cannot open during a dialogue or a cutscene.";
       }
     },
     roster: activeRoster === null ? null : openRosterScreen,
@@ -421,19 +421,24 @@ function openRosterScreen() {
   return activeRoster.open(rosterScreenEntries(run.player.profile));
 }
 
-// Opens the wish screen. Like the shop it needs a quiet moment: not in a fight, a dialogue,
-// a cutscene or another screen. Closes the game menu first when it is the pause menu that asked.
+// Opens the wish screen. It works at any time, in a fight or out of one: the world stands still
+// while it is open (see halted). Only a dialogue, a cutscene, another screen or a dead player stop
+// it. Closes the game menu first when it is the pause menu that asked.
 function openWishScreen() {
   if (typeof WishMenu === "undefined" || typeof WishState === "undefined" || !game || !game.isPlaying()) {
     return false;
   }
   if (run.player.isDead() || activeDialogue.isActive() || activeShop.isActive()
-      || activeTraining.isActive() || activeCutscene.isActive()
-      || run.room.enemies.some((e) => !e.isDead())) {
+      || activeTraining.isActive() || activeCutscene.isActive()) {
     return false;
   }
   if (game.isMenuOpen()) {
     closeGameMenu();
+  }
+  // A one-time welcome gift so a new player can try a wish at once (a save that already got it
+  // is not paid again).
+  if (run.wishWallet.addOnce("welcome", WISH_WELCOME_STARLIGHT)) {
+    run.autosavePending = true;
   }
   activeWish.state = run.wishState; // the pity counters are saved with the run
   return activeWish.open();
