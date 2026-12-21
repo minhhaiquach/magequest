@@ -450,7 +450,8 @@ const LOOKS = {
 // The generated looks, from the game's own data file (plain data, so it runs on its own).
 function loadGeneratedLooks() {
   const context = vm.createContext({});
-  vm.runInContext(readFileSync(join(ROOT, "src/model/character-looks.js"), "utf8")
+  vm.runInContext(readFileSync(join(ROOT, "src/model/roster-electric.js"), "utf8") + "\n"
+    + readFileSync(join(ROOT, "src/model/character-looks.js"), "utf8")
     + "\nthis.out = CHARACTER_LOOKS;", context);
   return Object.fromEntries(Object.entries(context.out).map(([id, spec]) => [id,
     { look: buildLook(JSON.parse(JSON.stringify(spec))), shirt: null }]));
