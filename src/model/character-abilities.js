@@ -354,7 +354,8 @@ const CHARACTER_ABILITIES = Object.freeze({
     burst: fieldBurst("Downpour", 70, "marin_burst",
       { kind: "rain", radius: 96, damage: 2, interval: 40, frames: 240 })
   }),
-  ...windRosterAbilities({ ringSkill, waveSkill, sparkSkill, blastBurst, fieldBurst }) // roster-wind.js
+  ...windRosterAbilities({ ringSkill, waveSkill, sparkSkill, blastBurst, fieldBurst }), // roster-wind.js
+  ...buildIceAbilities() // roster-ice.js
 });
 
 // Casting needs both hands and both feet.
