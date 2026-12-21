@@ -560,6 +560,7 @@ const FILES_ADDED_BY_UPDATES = [
   { file: "src/model/skull-domain.js", exists: () => typeof createSkullDomain !== "undefined" },
   { file: "src/model/chaos-spire.js", exists: () => typeof createSpireChamber !== "undefined" },
   { file: "src/view/spire-view.js", exists: () => typeof drawSpireHud !== "undefined" },
+  { file: "src/model/roster-water.js", exists: () => typeof ROSTER_WATER_LOOKS !== "undefined" },
   { file: "src/model/character-looks.js", exists: () => typeof CHARACTER_LOOKS !== "undefined" },
   { file: "src/model/party-manager.js", exists: () => typeof PartyManager !== "undefined" },
   { file: "src/view/party-hud-view.js (the newest one)", exists: () => typeof drawMemberPortrait !== "undefined" },

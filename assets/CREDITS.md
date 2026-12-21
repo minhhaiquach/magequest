@@ -25,3 +25,5 @@ One line per asset we did not make ourselves: creator, source, license.
 | `assets/enemy/Riley.png` | The Mage Quest team | Drawn pixel by pixel for the room editor's Riley easter egg | Same as the player sprite |
 
 Everything else in `assets/` (Jelly and other enemy sheets, weapons, player sprites, tiles, money) was drawn by Vincent Barr, per the team.
+
+The eight Water characters' sheets (`assets/player/party/` rilla, brinar, kelpa, wavren, estra, skerrin, lagune, drizel, tall and short) are built by `tools/make-party-art.mjs` and `tools/party-looks.mjs` from the choices in `src/model/roster-water.js`, laid out on Vincent Barr's player sprite sheets, same terms as the player sprite.

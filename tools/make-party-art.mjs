@@ -17,7 +17,7 @@
 // character needs no pixel drawing. Same input, same PNGs.
 // To change a hand drawn character, edit their rows in LOOKS, run it, and check the preview. In the rows,
 // "." leaves the pixel alone, "O" is the outline and other letters are looked up in the colors.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync, inflateSync } from "node:zlib";
@@ -450,7 +450,11 @@ const LOOKS = {
 // The generated looks, from the game's own data file (plain data, so it runs on its own).
 function loadGeneratedLooks() {
   const context = vm.createContext({});
-  vm.runInContext(readFileSync(join(ROOT, "src/model/character-looks.js"), "utf8")
+  // roster-<element>-looks data files (plain constants, loaded first) are spread into the table
+  const modelDir = join(ROOT, "src/model");
+  const extra = readdirSync(modelDir).filter((f) => /^roster-.*\.js$/.test(f)).sort()
+    .map((f) => readFileSync(join(modelDir, f), "utf8")).join("\n");
+  vm.runInContext(extra + "\n" + readFileSync(join(modelDir, "character-looks.js"), "utf8")
     + "\nthis.out = CHARACTER_LOOKS;", context);
   return Object.fromEntries(Object.entries(context.out).map(([id, spec]) => [id,
     { look: buildLook(JSON.parse(JSON.stringify(spec))), shirt: null }]));

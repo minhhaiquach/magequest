@@ -353,7 +353,8 @@ const CHARACTER_ABILITIES = Object.freeze({
     skill: waveSkill("Tide Song", 330, "marin_skill", { damage: 4, range: 160 }),
     burst: fieldBurst("Downpour", 70, "marin_burst",
       { kind: "rain", radius: 96, damage: 2, interval: 40, frames: 240 })
-  })
+  }),
+  ...rosterWaterAbilities() // roster-water.js
 });
 
 // Casting needs both hands and both feet.
