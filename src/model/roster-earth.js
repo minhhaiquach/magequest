@@ -56,6 +56,30 @@ const ROSTER_EARTH_DEFS = Object.freeze([
   })
 ]);
 
+// Where this batch's sheets are, for PLAYER_ART (view/player-art.js) to spread into partySheets.
+const ROSTER_EARTH_SHEETS = Object.freeze({
+  tall: Object.freeze({
+    quarrik: "assets/player/party/quarrik-tall.png",
+    gemmara: "assets/player/party/gemmara-tall.png",
+    cairnel: "assets/player/party/cairnel-tall.png",
+    basalda: "assets/player/party/basalda-tall.png",
+    claymar: "assets/player/party/claymar-tall.png",
+    flintra: "assets/player/party/flintra-tall.png",
+    geodrin: "assets/player/party/geodrin-tall.png",
+    schistel: "assets/player/party/schistel-tall.png"
+  }),
+  short: Object.freeze({
+    quarrik: "assets/player/party/quarrik-short.png",
+    gemmara: "assets/player/party/gemmara-short.png",
+    cairnel: "assets/player/party/cairnel-short.png",
+    basalda: "assets/player/party/basalda-short.png",
+    claymar: "assets/player/party/claymar-short.png",
+    flintra: "assets/player/party/flintra-short.png",
+    geodrin: "assets/player/party/geodrin-short.png",
+    schistel: "assets/player/party/schistel-short.png"
+  })
+});
+
 const ROSTER_EARTH_LOOKS = Object.freeze({
   quarrik: Object.freeze({
     hair: "short", hat: "band", outfit: "pauldrons",
