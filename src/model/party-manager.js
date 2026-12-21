@@ -85,7 +85,8 @@ const CHARACTER_DEFS = Object.freeze([
   }),
   ...WIND_ROSTER_DEFS, // roster-wind.js
   ...ICE_ROSTER_DEFS, // roster-ice.js
-  ...ROSTER_FIRE_DEFS // roster-fire-defs.js
+  ...ROSTER_FIRE_DEFS, // roster-fire-defs.js
+  ...ROSTER_EARTH_DEFS // roster-earth.js
 ]);
 
 const TEAM_SIZE = 3;

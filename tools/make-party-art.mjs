@@ -671,7 +671,7 @@ if (previewPath) {
   const scale = 4;
   // the shirt tint is each character's color in CHARACTER_DEFS (src/model/party-manager.js)
   const SHIRT = Object.fromEntries([...[readFileSync(join(ROOT, "src/model/party-manager.js"), "utf8"),
-    ...readdirSync(join(ROOT, "src/model")).filter((f) => /^roster-.*-defs\.js$/.test(f))
+    ...readdirSync(join(ROOT, "src/model")).filter((f) => /^roster-(.*-defs|earth)\.js$/.test(f))
       .map((f) => readFileSync(join(ROOT, "src/model", f), "utf8"))].join("\n")
     .matchAll(/id: "(\w+)",[^]*?color: "(#[0-9a-f]{6})"/g)].map((m) => [m[1], m[2]]));
   const COLORS = { body: "#f0d0b0", pants: "#503000", eyes: "#0078f8" };
