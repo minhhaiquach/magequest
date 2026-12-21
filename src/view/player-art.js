@@ -30,7 +30,8 @@ const PLAYER_ART = Object.freeze({
       brontel: "assets/player/party/brontel-tall.png",
       merrow: "assets/player/party/merrow-tall.png",
       ...WIND_ROSTER_SHEETS.tall,
-      ...ICE_PARTY_SHEETS.tall
+      ...ICE_PARTY_SHEETS.tall,
+      ...ROSTER_FIRE_SHEETS.tall
     },
     spriteW: 16,
     spriteH: 32,
@@ -80,7 +81,8 @@ const PLAYER_ART = Object.freeze({
       brontel: "assets/player/party/brontel-short.png",
       merrow: "assets/player/party/merrow-short.png",
       ...WIND_ROSTER_SHEETS.short,
-      ...ICE_PARTY_SHEETS.short
+      ...ICE_PARTY_SHEETS.short,
+      ...ROSTER_FIRE_SHEETS.short
     },
     spriteW: 16,
     spriteH: 16,

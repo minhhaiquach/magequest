@@ -84,7 +84,8 @@ const CHARACTER_DEFS = Object.freeze([
     base: Object.freeze({ hp: 9, atk: 10, def: 5, speed: BASE_SPEED })
   }),
   ...WIND_ROSTER_DEFS, // roster-wind.js
-  ...ICE_ROSTER_DEFS // roster-ice.js
+  ...ICE_ROSTER_DEFS, // roster-ice.js
+  ...ROSTER_FIRE_DEFS // roster-fire-defs.js
 ]);
 
 const TEAM_SIZE = 3;
