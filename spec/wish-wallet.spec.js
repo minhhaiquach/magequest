@@ -96,3 +96,13 @@ describe("Starlight sources", function () {
     expect(run.autosavePending).toBe(true);
   });
 });
+
+describe("Wish welcome gift", function () {
+  it("pays ten wishes once and never again", function () {
+    const wallet = new WishWallet();
+    expect(wallet.addOnce("welcome", WISH_WELCOME_STARLIGHT)).toBe(true);
+    expect(wallet.balance).toBe(WISH_COST * 10);
+    expect(wallet.addOnce("welcome", WISH_WELCOME_STARLIGHT)).toBe(false);
+    expect(wallet.balance).toBe(WISH_COST * 10);
+  });
+});

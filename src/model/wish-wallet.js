@@ -12,6 +12,7 @@ const STARLIGHT_PER_KILL_MAX = 60; // nor more than this, so a huge boss body is
 const STARLIGHT_PER_CHEST = 80;
 const STARLIGHT_PER_BOSS = 1600; // the first kill of each kind of boss only
 const STARLIGHT_PER_CUTSCENE = 80; // the first time a story cutscene is seen
+const WISH_WELCOME_STARLIGHT = 1600; // a one-time gift, ten wishes, paid the first time the wish screen opens
 const STARLIGHT_MAX = 999999; // the most a wallet holds, so the HUD and the save stay sane
 
 class WishWallet {
