@@ -49,5 +49,7 @@ const CHARACTER_LOOKS = Object.freeze({
     palette: Object.freeze({ hair: "#1c3c78", hairLight: "#4a78c8", accent: "#f0f8ff", accentDark: "#9ab8dc",
       cloth: "#2a5cc0", clothDark: "#1c3c78", trim: "#f0f8ff" })
   }),
+  ...WIND_ROSTER_LOOKS, // roster-wind.js
+  ...ICE_ROSTER_LOOKS, // roster-ice-looks.js
   ...ROSTER_LOOKS_FIRE // roster-fire-looks.js
 });

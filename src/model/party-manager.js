@@ -83,6 +83,8 @@ const CHARACTER_DEFS = Object.freeze([
     lore: "A canal-boat singer whose songs are mostly about the weather and partly about debts.",
     base: Object.freeze({ hp: 9, atk: 10, def: 5, speed: BASE_SPEED })
   }),
+  ...WIND_ROSTER_DEFS, // roster-wind.js
+  ...ICE_ROSTER_DEFS, // roster-ice.js
   ...ROSTER_FIRE_DEFS // roster-fire-defs.js
 ]);
 
