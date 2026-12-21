@@ -28,7 +28,10 @@ const PLAYER_ART = Object.freeze({
       ashka: "assets/player/party/ashka-tall.png",
       nivara: "assets/player/party/nivara-tall.png",
       brontel: "assets/player/party/brontel-tall.png",
-      merrow: "assets/player/party/merrow-tall.png"
+      merrow: "assets/player/party/merrow-tall.png",
+      ...WIND_ROSTER_SHEETS.tall,
+      ...ICE_PARTY_SHEETS.tall,
+      ...ROSTER_FIRE_SHEETS.tall
     },
     spriteW: 16,
     spriteH: 32,
@@ -76,7 +79,10 @@ const PLAYER_ART = Object.freeze({
       ashka: "assets/player/party/ashka-short.png",
       nivara: "assets/player/party/nivara-short.png",
       brontel: "assets/player/party/brontel-short.png",
-      merrow: "assets/player/party/merrow-short.png"
+      merrow: "assets/player/party/merrow-short.png",
+      ...WIND_ROSTER_SHEETS.short,
+      ...ICE_PARTY_SHEETS.short,
+      ...ROSTER_FIRE_SHEETS.short
     },
     spriteW: 16,
     spriteH: 16,

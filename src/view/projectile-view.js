@@ -70,6 +70,10 @@ function drawProjectile(p) {
     drawWaterShot(p); // the staff it borrows its art from shoots ice
     return;
   }
+  if (p.element === "Wind" || p.element === "Earth") {
+    drawWindEarthShot(p); // no sprite sheet frames: drawn from shapes in the element's colour
+    return;
+  }
   if (drawWeaponShot(p)) {
     return; // a weapon's shot has its own picture
   }
@@ -77,6 +81,34 @@ function drawProjectile(p) {
   const [r, g, b] = getElementColor(p.element) || [255, 220, 80];
   fill(r, g, b);
   rect(p.pos.x, p.pos.y, p.length, p.width);
+}
+
+// Wind: a curling gust that spins as it flies. Earth: a tumbling rock.
+function drawWindEarthShot(p) {
+  const x = p.pos.x + p.length / 2;
+  const y = p.pos.y + p.width / 2;
+  const size = Math.max(p.length, p.width) * 1.4;
+  const [r, g, b] = getElementColor(p.element);
+  push();
+  translate(x, y);
+  noStroke();
+  if (p.element === "Wind") {
+    rotate(p.age * 0.3);
+    noFill();
+    stroke(r, g, b);
+    strokeWeight(Math.max(2, size * 0.18));
+    arc(0, 0, size, size * 0.8, 0, PI * 1.4);
+    stroke(255, 255, 255, 200);
+    strokeWeight(Math.max(1, size * 0.08));
+    arc(0, 0, size * 0.5, size * 0.4, PI, PI * 2.2);
+  } else {
+    rotate(p.age * 0.15);
+    fill(r * 0.6, g * 0.6, b * 0.6);
+    quad(-size * 0.5, 0, 0, -size * 0.5, size * 0.5, -size * 0.1, size * 0.1, size * 0.5);
+    fill(r, g, b);
+    quad(-size * 0.4, 0, 0, -size * 0.4, size * 0.3, -size * 0.1, -size * 0.05, size * 0.1);
+  }
+  pop();
 }
 
 function drawWaterShot(p) {
