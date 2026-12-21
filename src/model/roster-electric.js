@@ -107,9 +107,9 @@ function electricCharacterDefs() {
   }));
 }
 
-// The sheet paths for PLAYER_ART's partySheets, size being "tall" or "short". Written out in full
+// The sheet paths for PLAYER_ART's partySheets. Written out in full
 // so tools/check-assets.mjs can see the art is loaded.
-function electricPartySheets(size) {
+const ROSTER_ELECTRIC_SHEETS = (() => {
   const tall = {
     zaprin: "assets/player/party/zaprin-tall.png",
     corvane: "assets/player/party/corvane-tall.png",
@@ -130,8 +130,8 @@ function electricPartySheets(size) {
     nimbra: "assets/player/party/nimbra-short.png",
     kestrix: "assets/player/party/kestrix-short.png"
   };
-  return size === "tall" ? tall : short;
-}
+  return { tall, short };
+})();
 
 // CHARACTER_ABILITIES entries for these. Called from character-abilities.js, whose builders
 // (ringSkill, waveSkill, sparkSkill, blastBurst, fieldBurst) it uses.

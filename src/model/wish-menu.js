@@ -179,13 +179,33 @@ class WishMenu {
       ? [this.state.wish(id, this.rng)]
       : this.state.wishTen(id, this.rng);
     for (const result of results) {
-      this.wallet.giveItem(result.reward);
+      this._deliver(result);
     }
     this.results = results;
     this.revealed = 0;
     this.phase = WISH_PHASES.REVEAL;
     this.message = "";
     return results;
+  }
+
+  // Hands one reward over. A character goes to the profile through wallet.grantCharacter(id), which
+  // says whether they were new; a repeat is marked result.duplicate and pays result.refund Starlight
+  // (wallet.addStars) instead. Everything else is a bag item.
+  _deliver(result) {
+    const reward = result.reward;
+    if (reward !== null && typeof reward === "object" && typeof reward.characterId === "string") {
+      const isNew = typeof this.wallet.grantCharacter === "function" ? this.wallet.grantCharacter(reward.characterId) : true;
+      result.duplicate = !isNew;
+      result.refund = 0;
+      if (!isNew) {
+        result.refund = typeof WISH_DUPLICATE_STARLIGHT === "number" ? WISH_DUPLICATE_STARLIGHT : 0;
+        if (typeof this.wallet.addStars === "function") {
+          this.wallet.addStars(result.refund);
+        }
+      }
+      return;
+    }
+    this.wallet.giveItem(reward);
   }
 
   // The card being flipped now, or null.

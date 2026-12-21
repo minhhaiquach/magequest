@@ -29,7 +29,11 @@ const PLAYER_ART = Object.freeze({
       nivara: "assets/player/party/nivara-tall.png",
       brontel: "assets/player/party/brontel-tall.png",
       merrow: "assets/player/party/merrow-tall.png",
-      ...electricPartySheets("tall") // roster-electric.js
+      ...WIND_ROSTER_SHEETS.tall,
+      ...ICE_PARTY_SHEETS.tall,
+      ...ROSTER_FIRE_SHEETS.tall,
+      ...ROSTER_EARTH_SHEETS.tall,
+      ...ROSTER_ELECTRIC_SHEETS.tall // roster-electric.js
     },
     spriteW: 16,
     spriteH: 32,
@@ -78,7 +82,11 @@ const PLAYER_ART = Object.freeze({
       nivara: "assets/player/party/nivara-short.png",
       brontel: "assets/player/party/brontel-short.png",
       merrow: "assets/player/party/merrow-short.png",
-      ...electricPartySheets("short") // roster-electric.js
+      ...WIND_ROSTER_SHEETS.short,
+      ...ICE_PARTY_SHEETS.short,
+      ...ROSTER_FIRE_SHEETS.short,
+      ...ROSTER_EARTH_SHEETS.short,
+      ...ROSTER_ELECTRIC_SHEETS.short // roster-electric.js
     },
     spriteW: 16,
     spriteH: 16,

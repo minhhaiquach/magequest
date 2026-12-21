@@ -191,7 +191,7 @@ describe("Wishing", function () {
     expect(a.map((r) => r.reward.name)).toEqual(b.map((r) => r.reward.name));
     expect(a.map((r) => r.rewardId)).not.toEqual(run(78).map((r) => r.rewardId));
     for (const r of a) {
-      expect(r.reward instanceof Item).toBe(true);
+      expect(r.reward instanceof Item || r.reward.isCharacter === true).toBe(true); // a character is not a bag item
     }
   });
 

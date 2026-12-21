@@ -3,12 +3,12 @@
 // together. Load it before the views that use it.
 
 const UI_SHEETS = Object.freeze({
-  elements: "assets/ui/elements.png", // the four icons, 16 px in the top row and 8 px under it
+  elements: "assets/ui/elements.png", // the six icons, 16 px in the top row and 8 px under it
   hud: "assets/ui/hud.png", // 9-slice frames
   particles: "assets/effects/particles.png" // 16 px frames, drawn pointing along +x
 });
 
-const UI_ELEMENT_ORDER = Object.freeze(["Fire", "Ice", "Electric", "Water"]);
+const UI_ELEMENT_ORDER = Object.freeze(["Fire", "Ice", "Electric", "Water", "Wind", "Earth"]);
 
 // The pieces of hud.png: { x, y, size (square), corner (the slice width) } in art pixels.
 const HUD_FRAMES = Object.freeze({
