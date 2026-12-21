@@ -13,25 +13,25 @@ function rosterWaterDefs() {
       base: Object.freeze({ hp: 8, atk: 10, def: 5, speed: BASE_SPEED })
     }),
     Object.freeze({
-      id: "brinar", name: "Brinar", element: "Water", weaponType: "melee", weapon: "DefaultSword",
+      id: "brinar", name: "Tartaglia", element: "Water", weaponType: "melee", weapon: "DefaultSword",
       color: "#2c6e9e", maxEnergy: 60, unlock: "gacha",
       lore: "A salt-pan raker who fights like he rakes: long, level strokes and no wasted motion.",
       base: Object.freeze({ hp: 10, atk: 10, def: 6, speed: BASE_SPEED })
     }),
     Object.freeze({
-      id: "kelpa", name: "Kelpa", element: "Water", weaponType: "staff", weapon: "Tidecaller",
+      id: "kelpa", name: "Kokomi", element: "Water", weaponType: "staff", weapon: "Tidecaller",
       color: "#3aa88a", maxEnergy: 70, unlock: "gacha",
       lore: "A tide-pool keeper who talks to the small things nobody else stops to look at.",
       base: Object.freeze({ hp: 9, atk: 9, def: 6, speed: BASE_SPEED })
     }),
     Object.freeze({
-      id: "wavren", name: "Wavren", element: "Water", weaponType: "melee", weapon: "DefaultSword",
+      id: "wavren", name: "Ayato", element: "Water", weaponType: "melee", weapon: "DefaultSword",
       color: "#4890e0", maxEnergy: 60, unlock: "gacha",
       lore: "A harbor duelist who counts the swell between blows and strikes on the seventh.",
       base: Object.freeze({ hp: 9, atk: 11, def: 4, speed: BASE_SPEED })
     }),
     Object.freeze({
-      id: "estra", name: "Estra", element: "Water", weaponType: "staff", weapon: "Tidecaller",
+      id: "estra", name: "Mona", element: "Water", weaponType: "staff", weapon: "Tidecaller",
       color: "#7ab0f0", maxEnergy: 80, unlock: "gacha",
       lore: "A lighthouse scholar whose lenses bend sea-glare into something that cuts.",
       base: Object.freeze({ hp: 8, atk: 11, def: 4, speed: BASE_SPEED })
@@ -43,13 +43,13 @@ function rosterWaterDefs() {
       base: Object.freeze({ hp: 11, atk: 9, def: 7, speed: BASE_SPEED })
     }),
     Object.freeze({
-      id: "lagune", name: "Lagune", element: "Water", weaponType: "staff", weapon: "Tidecaller",
+      id: "lagune", name: "Yelan", element: "Water", weaponType: "staff", weapon: "Tidecaller",
       color: "#58d0c8", maxEnergy: 70, unlock: "gacha",
       lore: "A salt-marsh ferrywoman who poles through fog and never once admits to being lost.",
       base: Object.freeze({ hp: 9, atk: 10, def: 5, speed: BASE_SPEED })
     }),
     Object.freeze({
-      id: "drizel", name: "Drizel", element: "Water", weaponType: "melee", weapon: "DefaultSword",
+      id: "drizel", name: "Xingqiu", element: "Water", weaponType: "melee", weapon: "DefaultSword",
       color: "#8ac4e8", maxEnergy: 60, unlock: "gacha",
       lore: "A rain-gutter apprentice with a quick blade and a habit of arriving mid-shower.",
       base: Object.freeze({ hp: 9, atk: 10, def: 5, speed: BASE_SPEED })
