@@ -48,5 +48,6 @@ const CHARACTER_LOOKS = Object.freeze({
     hair: "bun", hat: "feather", outfit: "none",
     palette: Object.freeze({ hair: "#1c3c78", hairLight: "#4a78c8", accent: "#f0f8ff", accentDark: "#9ab8dc",
       cloth: "#2a5cc0", clothDark: "#1c3c78", trim: "#f0f8ff" })
-  })
+  }),
+  ...ROSTER_EARTH_LOOKS
 });

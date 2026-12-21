@@ -28,7 +28,15 @@ const PLAYER_ART = Object.freeze({
       ashka: "assets/player/party/ashka-tall.png",
       nivara: "assets/player/party/nivara-tall.png",
       brontel: "assets/player/party/brontel-tall.png",
-      merrow: "assets/player/party/merrow-tall.png"
+      merrow: "assets/player/party/merrow-tall.png",
+      quarrik: "assets/player/party/quarrik-tall.png",
+      gemmara: "assets/player/party/gemmara-tall.png",
+      cairnel: "assets/player/party/cairnel-tall.png",
+      basalda: "assets/player/party/basalda-tall.png",
+      claymar: "assets/player/party/claymar-tall.png",
+      flintra: "assets/player/party/flintra-tall.png",
+      geodrin: "assets/player/party/geodrin-tall.png",
+      schistel: "assets/player/party/schistel-tall.png"
     },
     spriteW: 16,
     spriteH: 32,
@@ -76,7 +84,15 @@ const PLAYER_ART = Object.freeze({
       ashka: "assets/player/party/ashka-short.png",
       nivara: "assets/player/party/nivara-short.png",
       brontel: "assets/player/party/brontel-short.png",
-      merrow: "assets/player/party/merrow-short.png"
+      merrow: "assets/player/party/merrow-short.png",
+      quarrik: "assets/player/party/quarrik-short.png",
+      gemmara: "assets/player/party/gemmara-short.png",
+      cairnel: "assets/player/party/cairnel-short.png",
+      basalda: "assets/player/party/basalda-short.png",
+      claymar: "assets/player/party/claymar-short.png",
+      flintra: "assets/player/party/flintra-short.png",
+      geodrin: "assets/player/party/geodrin-short.png",
+      schistel: "assets/player/party/schistel-short.png"
     },
     spriteW: 16,
     spriteH: 16,
