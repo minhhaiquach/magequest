@@ -1,7 +1,7 @@
 // Specs for where the HUD and effect art sits on its sheets (view/ui-art.js), and for the sprite
 // helpers that fall back to shapes when a sheet is missing (view/ui-sprite-view.js).
 describe("UI art positions", function () {
-  const SIZES = { elements: [64, 24], hud: [80, 24], particles: [96, 64] };
+  const SIZES = { elements: [96, 24], hud: [80, 24], particles: [96, 64] };
 
   function loadSize(path) {
     return new Promise((resolve, reject) => {
@@ -25,12 +25,12 @@ describe("UI art positions", function () {
   });
 
   it("has an icon for every element in the model", function () {
-    for (const element of ["Fire", "Ice", "Electric", "Water"]) {
+    for (const element of ["Fire", "Ice", "Electric", "Water", "Wind", "Earth"]) {
       expect(elementIconPiece(element, 16)).withContext(element).not.toBeNull();
     }
-    // Wind and Earth have no icon on the sheet yet: the HUD draws them with shapes
-    expect(elementIconPiece("Wind", 16)).toBeNull();
-    expect(elementIconPiece("Earth", 16)).toBeNull();
+    expect(elementIconPiece("Plasma", 16)).toBeNull();
+    expect(elementIconPiece("Wind", 16)).toEqual({ sx: 64, sy: 0, s: 16, size: 16 });
+    expect(elementIconPiece("Earth", 8)).toEqual({ sx: 40, sy: 16, s: 8, size: 8 });
   });
 
   it("picks the 16 px icon from 12 px up and the 8 px one below, a whole number of times", function () {
@@ -41,7 +41,7 @@ describe("UI art positions", function () {
     for (const element of UI_ELEMENT_ORDER) {
       for (const size of [8, 11, 14, 18, 22, 30]) {
         const piece = elementIconPiece(element, size);
-        expect(piece.sx + piece.s).toBeLessThanOrEqual(64);
+        expect(piece.sx + piece.s).toBeLessThanOrEqual(96);
         expect(piece.sy + piece.s).toBeLessThanOrEqual(24);
         expect(piece.size % piece.s).toBe(0);
       }
@@ -78,7 +78,7 @@ describe("UI art positions", function () {
       for (let n = 0; n < f.count; n++) {
         const [col, row] = particleCell(kind, n);
         expect((col + 1) * PARTICLE_CELL).withContext(kind).toBeLessThanOrEqual(96);
-        expect((row + 1) * PARTICLE_CELL).withContext(kind).toBeLessThanOrEqual(64);
+        expect((row + 1) * PARTICLE_CELL).withContext(kind).toBeLessThanOrEqual(96);
       }
     }
     expect(particleCell("flame", 4)).toEqual(particleCell("flame", 0));

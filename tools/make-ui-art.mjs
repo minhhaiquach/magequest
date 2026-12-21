@@ -5,7 +5,7 @@
 //   node tools/make-ui-art.mjs                 writes ui/ and effects/ under assets/
 //   node tools/make-ui-art.mjs <dir> [sheet]   writes them under <dir>, and a 6x preview to [sheet]
 //
-// Files: ui/elements.png (the four element icons at 16 px and 8 px), ui/hud.png (9-slice frames for
+// Files: ui/elements.png (the six element icons at 16 px and 8 px), ui/hud.png (9-slice frames for
 // the party card and the hotbar slot) and effects/particles.png (flame tongues, ice shards, sparks,
 // glows, water drops and foam). Where each piece sits is listed in src/view/ui-art.js, which the
 // game reads: change a position there and here together.
@@ -24,6 +24,8 @@ const FIRE = { ol: "#4a1208", dk: "#c0300a", base: "#f26a12", hi: "#ffb62e", cor
 const ICE = { ol: "#143a6c", dk: "#3c82d0", base: "#82d0f4", hi: "#dcf6ff", core: "#ffffff" };
 const BOLT = { ol: "#2c1c6c", dk: "#7450fc", base: "#f8d800", hi: "#fff49a", core: "#ffffff" };
 const WATER = { ol: "#0e2e74", dk: "#1c4cc8", base: "#3e90f2", hi: "#9adcff", core: "#ffffff" };
+const WIND = { ol: "#0c4a3c", dk: "#1fa07c", base: "#6ee6be", hi: "#c4fbe8", core: "#ffffff" };
+const EARTH = { ol: "#3a2408", dk: "#8c5a14", base: "#d9a441", hi: "#f6d68a", core: "#fff4cc" };
 
 // ---------- a tiny drawing kit ----------
 
@@ -143,10 +145,38 @@ function waveIcon(size) {
   return outlined(g, WATER.ol);
 }
 
-const ICONS = [fireIcon, iceIcon, boltIcon, waveIcon]; // Fire, Ice, Electric, Water
+// A gust: two curling streamers, the upper one longer, each ending in a small curl.
+function windIcon(size) {
+  const g = shape(size, (u, v) => {
+    const streams = [[4.8, 2.0, 12.4], [10.6, 1.4, 10.4]]; // [y, wave height, length]
+    for (const [i, [y0, amp, len]] of streams.entries()) {
+      if (u < 2.4 || u > len + 1.4) continue;
+      const t = (u - 2.4) / len;
+      const centre = y0 + amp * Math.sin(t * 5.2 + i) - (t > 0.8 ? (t - 0.8) * 14 * (i ? -1 : 1) : 0);
+      const off = v - centre;
+      if (Math.abs(off) <= 1.0) return off < -0.3 ? WIND.hi : off > 0.4 ? WIND.dk : WIND.base;
+    }
+    return null;
+  });
+  return outlined(g, WIND.ol);
+}
+
+// A faceted rock: a six sided boulder with a lit top left face and a shaded right and bottom.
+function rockIcon(size) {
+  const poly = [[2.4, 9.4], [4.4, 3.6], [10.2, 2.0], [14, 7], [13, 13.4], [5.6, 14.4]];
+  const g = shape(size, (u, v) => {
+    if (!inPolygon(u, v, poly)) return null;
+    if (v < 7.2 && u < 9.4 && inPolygon(u + 0.8, v + 0.8, poly)) return u + v < 10.8 ? EARTH.core : EARTH.hi;
+    if (u + v * 0.7 > 17.2) return EARTH.dk;
+    return EARTH.base;
+  });
+  return outlined(g, EARTH.ol);
+}
+
+const ICONS = [fireIcon, iceIcon, boltIcon, waveIcon, windIcon, rockIcon]; // Fire, Ice, Electric, Water, Wind, Earth
 
 function elementsSheet() {
-  const sheet = emptyGrid(64, 24);
+  const sheet = emptyGrid(96, 24);
   ICONS.forEach((icon, i) => {
     paste(sheet, icon(16), i * 16, 0);
     paste(sheet, icon(8), i * 8, 16);

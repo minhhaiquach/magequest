@@ -28,6 +28,7 @@ let resumeInputBlocked = false;
 let activeDialogue;
 let activeCutscene; // the cutscene playing, if any (model/cutscene-engine.js)
 let activeTraining; // the training screen, open while the player is buying levels from a trainer (model/training-menu.js)
+let activeRoster = typeof RosterScreen === "undefined" ? null : new RosterScreen(); // the roster screen (model/roster-screen.js)
 let activeWish; // the wish screen (model/wish-menu.js), open while the player makes wishes
 let activeShop; // the shop screen, open while the player is buying from a shopkeeper (model/shop-menu.js)
 const debugMenu = new DebugMenu(); // F4 or ` (controller/debug-menu.js)
@@ -157,6 +158,7 @@ function resetRunScreens() {
   activeShop.close();
   activeTraining.close();
   activeWish.close();
+  if (activeRoster !== null) activeRoster.close();
   activeCutscene.reset();
 }
 
@@ -256,6 +258,7 @@ function openGameMenu(tab) {
         pauseMessage = "Wishes need a quiet moment, not a fight.";
       }
     },
+    roster: activeRoster === null ? null : openRosterScreen,
     worldMap: openWorldMapScreen,
     settings: openSettingsScreen,
     quit: () => {
@@ -389,6 +392,13 @@ function makeWishWallet() {
   return {
     getStars: () => (run ? run.getStarlight() : 0),
     spendStars: (n) => (run ? run.spendStarlight(n) : false),
+    // A wished-for character joins the profile (saved at once by its onChange). False for a repeat.
+    grantCharacter: (id) => (run ? run.player.profile.grantCharacter(id) : false),
+    addStars: (n) => {
+      if (run) {
+        run.wishWallet.add(n);
+      }
+    },
     giveItem: (item) => {
       if (run && item) {
         run.player.inventory.add(item, 1);
@@ -396,6 +406,19 @@ function makeWishWallet() {
       }
     }
   };
+}
+
+function rosterOpen() {
+  return activeRoster !== null && activeRoster.isActive();
+}
+
+// Opens the roster screen over the paused game (the pause menu stays closed behind it).
+function openRosterScreen() {
+  if (activeRoster === null || !game || !game.isPlaying() || !run) {
+    return false;
+  }
+  closeGameMenu();
+  return activeRoster.open(rosterScreenEntries(run.player.profile));
 }
 
 // Opens the wish screen. Like the shop it needs a quiet moment: not in a fight, a dialogue,
@@ -590,6 +613,8 @@ const FILES_ADDED_BY_UPDATES = [
   { file: "src/model/wish-menu.js", exists: () => typeof WishMenu !== "undefined" },
   { file: "src/controller/wish-input.js", exists: () => typeof getWishAction !== "undefined" },
   { file: "src/view/wish-view.js", exists: () => typeof drawWishScreen !== "undefined" },
+  { file: "src/model/roster-screen.js", exists: () => typeof RosterScreen !== "undefined" },
+  { file: "src/view/roster-view.js", exists: () => typeof drawRosterScreen !== "undefined" },
   { file: "src/view/shop-view.js", exists: () => typeof drawShopMenu !== "undefined" },
   { file: "src/model/item-catalog.js", exists: () => typeof createCatalogItem !== "undefined" },
   { file: "src/model/height.js", exists: () => typeof stepHeight !== "undefined" },
@@ -810,7 +835,7 @@ function draw() {
   const none = new p5.Vector(0, 0);
   startDueCutscene();
   const halted = activeDialogue.isActive() || activeShop.isActive() || activeTraining.isActive()
-    || activeWish.isActive() || activeCutscene.isActive();
+    || activeWish.isActive() || rosterOpen() || activeCutscene.isActive();
   activeDialogue.update(); // the typewriter runs while the world is halted
   updateCutscene();
   const facing = run.player.facingVector();
@@ -885,7 +910,7 @@ function startDueCutscene() {
   const state = {
     playing: game.isPlaying(),
     dialogue: activeDialogue.isActive(),
-    shop: activeShop.isActive() || activeWish.isActive(),
+    shop: activeShop.isActive() || activeWish.isActive() || rosterOpen(),
     training: activeTraining.isActive(),
     menuOpen: game.isMenuOpen(),
     debugOpen: debugMenu.open,
@@ -1145,6 +1170,9 @@ function drawRunHud(run) {
   if (typeof drawWishScreen === "function") {
     drawWishScreen(activeWish);
   }
+  if (activeRoster !== null && typeof drawRosterScreen === "function") {
+    drawRosterScreen(activeRoster);
+  }
 }
 
 function clearInventoryUiState() {
@@ -1181,7 +1209,7 @@ function keyPressed() {
   if (game.isEditor()) {
     return editorKeyPressed(key, keyCode) ? false : undefined;
   }
-  if (game.isPlaying() && !activeShop.isActive() && !activeTraining.isActive() && !activeWish.isActive()
+  if (game.isPlaying() && !activeShop.isActive() && !activeTraining.isActive() && !activeWish.isActive() && !rosterOpen()
       && isDebugMenuToggleKey(key, keyCode)) {
     debugMenu.toggle();
     resumeInputBlocked = !debugMenu.open; // keys still held when it closes do not move the player
@@ -1209,6 +1237,13 @@ function keyPressed() {
     performTrainingAction(activeTraining, run.player, getShopAction(key, keyCode));
     if (!activeTraining.isActive()) {
       resumeInputBlocked = true; // W or S may still be held from browsing; do not walk off with them
+    }
+    return false;
+  }
+  if (game.isPlaying() && activeRoster !== null && activeRoster.isActive()) {
+    activeRoster.perform(getRosterScreenAction(key, keyCode)); // it takes every key while open
+    if (!activeRoster.isActive()) {
+      resumeInputBlocked = true;
     }
     return false;
   }
@@ -1475,7 +1510,7 @@ function mousePressed() {
     handleCutsceneAction(getCutsceneAction(null, 0, mouseButton === LEFT ? "left" : null));
     return false;
   }
-  const trading = activeShop.isActive() || activeTraining.isActive() || activeWish.isActive();
+  const trading = activeShop.isActive() || activeTraining.isActive() || activeWish.isActive() || rosterOpen();
   if (areClicksBlocked(debugMenu.open, trading, game.isMenuOpen())) {
     return false;
   }
