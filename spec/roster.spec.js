@@ -127,14 +127,14 @@ describe("The roster", function () {
     expect(CHARACTER_DEFS.length).toBeGreaterThanOrEqual(12); // later batches add more
     const starters = CHARACTER_DEFS.filter((def) => def.unlock === "starter").map((d) => d.id);
     expect(starters).toEqual([...DEFAULT_OWNED_CHARACTERS]);
-    expect(CHARACTER_DEFS.filter((def) => def.unlock === "gacha").map((d) => d.id).slice(0, NEW_IDS.length))
-      .toEqual(NEW_IDS);
+    expect(CHARACTER_DEFS.filter((def) => def.unlock === "gacha").map((d) => d.id).slice(0, 8))
+      .toEqual(NEW_IDS); // batch 1 first; later batches follow
     expect(new Set(CHARACTER_DEFS.map((d) => d.id)).size).toBe(CHARACTER_DEFS.length);
   });
 
   it("gives the batch two Wind, two Earth and one each of the others", function () {
-    const count = (element) => CHARACTER_DEFS.filter((d) => NEW_IDS.includes(d.id)
-      && d.element === element).length;
+    const count = (element) => CHARACTER_DEFS.filter((d) => d.unlock === "gacha"
+      && NEW_IDS.includes(d.id) && d.element === element).length;
     expect([count("Wind"), count("Earth"), count("Fire"), count("Ice"), count("Electric"),
       count("Water")]).toEqual([2, 2, 1, 1, 1, 1]);
   });
