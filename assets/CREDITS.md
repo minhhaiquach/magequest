@@ -25,3 +25,5 @@ One line per asset we did not make ourselves: creator, source, license.
 | `assets/enemy/Riley.png` | The Mage Quest team | Drawn pixel by pixel for the room editor's Riley easter egg | Same as the player sprite |
 
 Everything else in `assets/` (Jelly and other enemy sheets, weapons, player sprites, tiles, money) was drawn by Vincent Barr, per the team.
+
+The eight Ice party members added in `src/model/roster-ice.js` (Rimewyn, Borrin, Sleetha, Hiemis, Glacira, Tundrel, Hailen and Wintra: `assets/player/party/<id>-tall.png` and `<id>-short.png`) are original characters by the Mage Quest team, drawn by `tools/make-party-art.mjs` from the looks in `src/model/roster-ice-looks.js`; no outside art or names.

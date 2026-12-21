@@ -82,7 +82,8 @@ const CHARACTER_DEFS = Object.freeze([
     color: "#4a8cf0", maxEnergy: 70, unlock: "gacha",
     lore: "A canal-boat singer whose songs are mostly about the weather and partly about debts.",
     base: Object.freeze({ hp: 9, atk: 10, def: 5, speed: BASE_SPEED })
-  })
+  }),
+  ...ICE_ROSTER_DEFS // roster-ice.js
 ]);
 
 const TEAM_SIZE = 3;
