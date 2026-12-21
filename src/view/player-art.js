@@ -32,7 +32,8 @@ const PLAYER_ART = Object.freeze({
       ...WIND_ROSTER_SHEETS.tall,
       ...ICE_PARTY_SHEETS.tall,
       ...ROSTER_FIRE_SHEETS.tall,
-      ...ROSTER_EARTH_SHEETS.tall
+      ...ROSTER_EARTH_SHEETS.tall,
+      ...ROSTER_ELECTRIC_SHEETS.tall // roster-electric.js
     },
     spriteW: 16,
     spriteH: 32,
@@ -84,7 +85,8 @@ const PLAYER_ART = Object.freeze({
       ...WIND_ROSTER_SHEETS.short,
       ...ICE_PARTY_SHEETS.short,
       ...ROSTER_FIRE_SHEETS.short,
-      ...ROSTER_EARTH_SHEETS.short
+      ...ROSTER_EARTH_SHEETS.short,
+      ...ROSTER_ELECTRIC_SHEETS.short // roster-electric.js
     },
     spriteW: 16,
     spriteH: 16,
